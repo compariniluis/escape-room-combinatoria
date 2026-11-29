@@ -2,7 +2,7 @@
 
 Jogo digital no estilo Escape Room com problemas de Análise Combinatória do Ensino Médio. Projeto 2 da disciplina.
 
-**Link do jogo:** `COLE AQUI O LINK DO GITHUB PAGES`
+**Link do jogo:** `https://compariniluis.github.io/escape-room-combinatoria/`
 
 **Equipe:** `Luis Fernando Comparini de Abreu`
 
