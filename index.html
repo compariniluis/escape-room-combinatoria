@@ -153,9 +153,15 @@ const show=n=>document.querySelectorAll(".scr").forEach((e,i)=>e.classList.toggl
 
 /* áudio sintetizado: música de fundo em loop e efeitos */
 function tn(f,d,t,v,o){const x=ac.createOscillator(),g=ac.createGain();x.type=t;x.frequency.value=f;g.gain.setValueAtTime(v,ac.currentTime);g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+d);x.connect(g);g.connect(o);x.start();x.stop(ac.currentTime+d)}
-function initAudio(){if(ac)return;try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=mut?0:.1;mg.connect(ac.destination);sg=ac.createGain();sg.gain.value=mut?0:.25;sg.connect(ac.destination);let i=0;const N=[220,262,330,392,220,294,349,440,196,247,294,392,175,220,262,349];setInterval(()=>{if(ac.state!=="running")return;tn(N[i%16],.3,"triangle",.5,mg);if(i%4===0)tn(N[i%16]/2,1,"sine",.8,mg);i++},270)}catch(e){}}
+const MG=.22,SG=.4;
+function silent(){try{const n=4000,b=new Uint8Array(44+n),v=new DataView(b.buffer);const w=(o,s)=>[...s].forEach((c,i)=>v.setUint8(o+i,c.charCodeAt(0)));w(0,"RIFF");v.setUint32(4,36+n,true);w(8,"WAVEfmt ");v.setUint32(16,16,true);v.setUint16(20,1,true);v.setUint16(22,1,true);v.setUint32(24,8000,true);v.setUint32(28,8000,true);v.setUint16(32,1,true);v.setUint16(34,8,true);w(36,"data");v.setUint32(40,n,true);b.fill(128,44);const a=new Audio(URL.createObjectURL(new Blob([b],{type:"audio/wav"})));a.loop=true;a.play().catch(()=>{})}catch(e){}}
+function initAudio(){try{if(navigator.audioSession)navigator.audioSession.type="playback"}catch(e){}
+  if(!ac){silent();try{ac=new(window.AudioContext||window.webkitAudioContext)();mg=ac.createGain();mg.gain.value=mut?0:MG;mg.connect(ac.destination);sg=ac.createGain();sg.gain.value=mut?0:SG;sg.connect(ac.destination);let i=0;const N=[440,523,659,784,440,587,698,880,392,494,587,784,349,440,523,698];setInterval(()=>{if(ac.state!=="running")return;tn(N[i%16],.3,"triangle",.6,mg);if(i%4===0)tn(N[i%16]/2,1,"sine",.8,mg);i++},270)}catch(e){}}
+  if(ac&&ac.state!=="running")ac.resume().catch(()=>{})}
+["pointerdown","touchend","click"].forEach(e=>addEventListener(e,initAudio,{passive:true}));
+document.addEventListener("visibilitychange",()=>{if(!document.hidden&&ac)ac.resume().catch(()=>{})});
 function sfx(k){if(!ac)return;if(k===1){tn(523,.15,"square",.4,sg);setTimeout(()=>tn(784,.25,"square",.4,sg),120)}else if(k===2){[523,659,784,1047].forEach((f,i)=>setTimeout(()=>tn(f,.3,"square",.4,sg),i*140))}else{tn(150,.4,"sawtooth",.5,sg)}}
-$("#mu").onclick=()=>{mut=!mut;$("#mu").textContent=mut?"✕":"♪";if(ac){mg.gain.value=mut?0:.1;sg.gain.value=mut?0:.25}};
+$("#mu").onclick=()=>{mut=!mut;$("#mu").textContent=mut?"✕":"♪";if(ac){mg.gain.value=mut?0:MG;sg.gain.value=mut?0:SG}};
 
 function start(){initAudio();if(ac&&ac.state==="suspended")ac.resume();
   G={f:0,h:0,t:0,l:5,e:0,s:1200};
