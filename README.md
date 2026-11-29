@@ -4,7 +4,7 @@ Jogo digital no estilo Escape Room com problemas de Análise Combinatória do En
 
 **Link do jogo:** `https://compariniluis.github.io/escape-room-combinatoria/`
 
-**Equipe:** `Luis Fernando Comparini de Abreu`
+**Aluno:** `Luis Fernando Comparini de Abreu`
 
 ## Como funciona
 
