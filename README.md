@@ -45,7 +45,3 @@ No `index.html`, o banco é a constante `Q`: uma lista de 5 listas (uma por fase
 ```
 
 As alternativas são embaralhadas a cada exibição.
-
-## Uso de Inteligência Artificial
-
-O jogo foi desenvolvido com apoio de uma ferramenta de IA (Claude). As questões e resoluções foram verificadas pela equipe e conferidas por contagem direta em computador.
